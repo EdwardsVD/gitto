@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Godot Game</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #0a0a0f;
+      color: #88ccff;
+      font-family: monospace;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      overflow: hidden;
+    }
+    .container {
+      text-align: center;
+      padding: 2rem;
+    }
+    h1 { font-size: 2rem; margin-bottom: 1rem; color: #66aaff; }
+    p { color: #556677; font-size: 0.85rem; line-height: 1.6; max-width: 500px; margin: 0 auto; }
+    code { background: #112233; padding: 2px 6px; border-radius: 3px; color: #44ddff; }
+    .instructions {
+      margin-top: 2rem;
+      text-align: left;
+      background: #0d1117;
+      border: 1px solid #1a2a3a;
+      border-radius: 8px;
+      padding: 1.5rem;
+      font-size: 0.8rem;
+    }
+    .instructions li { margin: 0.5rem 0; color: #778899; }
+    .instructions li code { font-size: 0.75rem; }
+    .note {
+      margin-top: 1.5rem;
+      padding: 1rem;
+      background: #1a1a0a;
+      border: 1px solid #333300;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      color: #999966;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🎮 Godot 4 Build Placeholder</h1>
+    <p>
+      Place your exported Godot 4 Web (HTML5) build files here.
+      The React app will load this page in an iframe and communicate via postMessage.
+    </p>
+
+    <div class="instructions">
+      <strong style="color: #66aaff;">Setup Instructions:</strong>
+      <ol>
+        <li>Open your Godot 4 project</li>
+        <li>Go to <code>Project → Export</code></li>
+        <li>Add <code>Web (HTML5)</code> export preset</li>
+        <li>Enable <code>Thread Support</code> and <code>VRAM Compression</code></li>
+        <li>Export to <code>/public/godot-build/</code></li>
+        <li>Rename the exported HTML to <code>index.html</code></li>
+      </ol>
+    </div>
+
+    <div class="note">
+      <strong>Required files:</strong> index.html, index.js, index.wasm, index.pck, index.worker.js, index.audio.worklet.js
+    </div>
+  </div>
+
+  <script>
+    // Bridge: When the real Godot engine loads, it will use JavaScriptBridge
+    // to post messages to the parent React app.
+    //
+    // This placeholder sends a test ready signal for development:
+    // window.parent.postMessage({
+    //   source: "godot",
+    //   event: "game_ready",
+    //   data: {}
+    // }, "*");
+
+    // Listen for messages from React parent
+    window.addEventListener("message", function(event) {
+      if (event.data && event.data.source === "react") {
+        console.log("[Godot Placeholder] Received from React:", event.data);
+      }
+    });
+  </script>
+</body>
+</html>
